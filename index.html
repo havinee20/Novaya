@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Découvrez les bijoux intemporels de Maison Éclat. Des pièces délicates, imaginées pour vous accompagner chaque jour."
+    />
+    <meta name="theme-color" content="#f8f6f1" />
+    <title>Maison Éclat — Des bijoux à votre image</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="announcement">
+      <span>Livraison offerte dès 100 €</span>
+      <span class="announcement-divider" aria-hidden="true">✦</span>
+      <span>Un écrin offert pour chaque commande</span>
+    </div>
+
+    <header class="site-header">
+      <button class="icon-button mobile-menu-button" id="menu-button" aria-label="Ouvrir le menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+      </button>
+      <a class="wordmark" href="#" aria-label="Maison Éclat, accueil">
+        <span class="wordmark-name">maison éclat</span>
+        <span class="wordmark-caption">BIJOUX À PORTER, HISTOIRES À GARDER</span>
+      </a>
+      <nav class="main-nav" id="main-nav" aria-label="Navigation principale">
+        <a href="#collection">La collection</a>
+        <a href="#collection" data-nav-category="Colliers">Colliers</a>
+        <a href="#collection" data-nav-category="Boucles">Boucles d’oreilles</a>
+        <a href="#histoire">Notre histoire</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-button search-toggle" id="search-toggle" aria-label="Rechercher un bijou" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 4.5 4.5" /></svg>
+        </button>
+        <button class="icon-button wishlist-header" id="wishlist-toggle" aria-label="Afficher mes favoris">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.8c0 5.2-8.8 10.1-8.8 10.1S3.2 14 3.2 8.8a4.6 4.6 0 0 1 8.8-1.9 4.6 4.6 0 0 1 8.8 1.9Z" /></svg>
+        </button>
+        <button class="icon-button bag-button" id="bag-button" aria-label="Ouvrir le panier, 0 article">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12H4L5 8Z" /><path d="M9 9V6a3 3 0 0 1 6 0v3" /></svg>
+          <span class="bag-count" id="bag-count">0</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="search-panel" id="search-panel" hidden>
+      <label for="search-input">Que recherchez-vous ?</label>
+      <div class="search-field">
+        <input id="search-input" type="search" placeholder="Un collier, une bague…" autocomplete="off" />
+        <button id="clear-search" class="text-button" type="button">Effacer</button>
+      </div>
+    </div>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <img
+          class="hero-image"
+          src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&amp;fit=crop&amp;w=2200&amp;q=85"
+          alt="Bijoux dorés délicatement posés sur une étoffe claire"
+          fetchpriority="high"
+        />
+        <div class="hero-shade"></div>
+        <div class="hero-content">
+          <span class="eyebrow hero-eyebrow">LA BEAUTÉ DES CHOSES SIMPLES</span>
+          <h1 id="hero-title">L’éclat de<br />chaque instant.</h1>
+          <p>Des bijoux pensés pour vous. À garder, à transmettre, à aimer longtemps.</p>
+          <a class="button button-dark" href="#collection">Découvrir la collection <span aria-hidden="true">→</span></a>
+        </div>
+        <span class="hero-note">Collection permanente · Depuis 2021</span>
+        <span class="hero-index">01 — 03</span>
+      </section>
+
+      <section class="values-strip" aria-label="Nos engagements">
+        <p><span aria-hidden="true">✳</span> Pensés pour durer</p>
+        <p><span aria-hidden="true">✳</span> Fabriqués avec soin</p>
+        <p><span aria-hidden="true">✳</span> Livrés dans leur écrin</p>
+      </section>
+
+      <section class="collection-section" id="collection">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">LE PETIT PLUS QUI CHANGE TOUT</span>
+            <h2>Nos pièces préférées</h2>
+          </div>
+          <a class="underlined-link" href="#product-grid">Voir toute la collection <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="collection-controls">
+          <div class="category-list" role="group" aria-label="Filtrer par catégorie">
+            <button class="category-chip is-active" data-category="Tout" aria-pressed="true">Tout voir</button>
+            <button class="category-chip" data-category="Colliers" aria-pressed="false">Colliers</button>
+            <button class="category-chip" data-category="Boucles" aria-pressed="false">Boucles d’oreilles</button>
+            <button class="category-chip" data-category="Bagues" aria-pressed="false">Bagues</button>
+            <button class="category-chip" data-category="Bracelets" aria-pressed="false">Bracelets</button>
+          </div>
+          <span class="product-total" id="product-total" aria-live="polite"></span>
+        </div>
+        <div class="product-grid" id="product-grid"></div>
+        <p class="empty-results" id="empty-results" hidden>Aucun bijou ne correspond à votre recherche. Essayez un autre mot-clé.</p>
+      </section>
+
+      <section class="story-section" id="histoire">
+        <div class="story-image-wrap">
+          <img
+            src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&amp;fit=crop&amp;w=1000&amp;q=85"
+            alt="Détail d’un bijou doré façonné à la main"
+            loading="lazy"
+          />
+          <span class="story-image-caption">LA BEAUTÉ DU GESTE</span>
+        </div>
+        <div class="story-copy">
+          <span class="eyebrow">UNE HISTOIRE DE DÉTAILS</span>
+          <h2>Faits pour vivre<br />à vos côtés.</h2>
+          <p>Maison Éclat, c’est l’amour des formes délicates et des objets qui ont une âme. Nous imaginons des bijoux faciles à porter, que l’on choisit le matin sans hésiter et que l’on ne quitte plus.</p>
+          <p>Chaque pièce est sélectionnée avec attention, pour sa justesse, sa douceur et sa capacité à traverser le temps.</p>
+          <a class="underlined-link" href="#newsletter">Un peu plus sur nous <span aria-hidden="true">↗</span></a>
+          <span class="story-signature">Avec amour, Maison Éclat</span>
+        </div>
+      </section>
+
+      <section class="newsletter-section" id="newsletter">
+        <span class="eyebrow">DES NOUVELLES QUI FONT PLAISIR</span>
+        <h2>Un peu d’éclat dans votre boîte mail.</h2>
+        <p>Nos nouvelles collections, des idées à offrir et quelques surprises. Rien de plus.</p>
+        <form class="newsletter-form" id="newsletter-form">
+          <label class="visually-hidden" for="newsletter-email">Votre adresse e-mail</label>
+          <input id="newsletter-email" name="email" type="email" placeholder="Votre adresse e-mail" required />
+          <button type="submit" aria-label="S’inscrire à la newsletter">Je m’inscris <span aria-hidden="true">→</span></button>
+        </form>
+        <p class="newsletter-feedback" id="newsletter-feedback" aria-live="polite"></p>
+        <span class="newsletter-privacy">Formulaire de démonstration : votre adresse n’est ni enregistrée ni transmise.</span>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <a class="wordmark footer-wordmark" href="#">maison éclat</a>
+          <p>De jolis bijoux, pour les jours ordinaires<br />et tous ceux qui ne le sont pas.</p>
+        </div>
+        <div class="footer-column">
+          <h3>La maison</h3>
+          <a href="#histoire">Notre histoire</a>
+          <a href="#collection">Nos bijoux</a>
+          <a href="#newsletter">Journal & inspirations</a>
+        </div>
+        <div class="footer-column">
+          <h3>À votre service</h3>
+          <a href="mailto:bonjour@maisoneclat.fr">Nous contacter</a>
+          <a href="mailto:bonjour@maisoneclat.fr?subject=Livraison%20et%20retours">Livraison & retours</a>
+          <a href="mailto:bonjour@maisoneclat.fr?subject=Conseils%20d%27entretien">Conseils d’entretien</a>
+        </div>
+        <div class="footer-column footer-social">
+          <h3>On se retrouve ?</h3>
+          <a href="https://www.instagram.com/" target="_blank" rel="noreferrer">Instagram ↗</a>
+          <a href="https://www.pinterest.com/" target="_blank" rel="noreferrer">Pinterest ↗</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="current-year"></span> Maison Éclat. Avec soin, en France.</span>
+        <div>
+          <a href="mailto:bonjour@maisoneclat.fr?subject=Mentions%20l%C3%A9gales">Mentions légales</a>
+          <a href="mailto:bonjour@maisoneclat.fr?subject=Confidentialit%C3%A9">Confidentialité</a>
+        </div>
+        <span>FR · EUR €</span>
+      </div>
+    </footer>
+
+    <div class="overlay" id="overlay" hidden></div>
+    <aside class="cart-drawer" id="cart-drawer" aria-label="Votre panier" aria-hidden="true">
+      <div class="drawer-header">
+        <div><span class="eyebrow">VOTRE SÉLECTION</span><h2>Votre panier <span id="drawer-count">(0)</span></h2></div>
+        <button class="icon-button close-button" id="close-drawer" aria-label="Fermer le panier">×</button>
+      </div>
+      <div class="cart-items" id="cart-items"></div>
+      <div class="cart-summary" id="cart-summary">
+        <p class="shipping-note" id="shipping-note"></p>
+        <div class="subtotal-row"><span>Sous-total</span><strong id="cart-subtotal">0 €</strong></div>
+        <p class="tax-note">Taxes incluses. Livraison offerte dès 100 €.</p>
+        <button class="button button-dark checkout-button" id="checkout-button">Passer à la commande <span aria-hidden="true">→</span></button>
+        <button class="continue-shopping" id="continue-shopping">Continuer mes découvertes</button>
+      </div>
+    </aside>
+
+    <section class="modal" id="product-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+      <button class="icon-button close-button modal-close" data-close-modal aria-label="Fermer">×</button>
+      <div id="product-modal-content"></div>
+    </section>
+
+    <section class="modal checkout-modal" id="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkout-title" aria-hidden="true">
+      <button class="icon-button close-button modal-close" data-close-modal aria-label="Fermer">×</button>
+      <div id="checkout-content">
+        <span class="eyebrow">PRESQUE À VOUS</span>
+        <h2 id="checkout-title">Finaliser ma commande</h2>
+        <p class="checkout-demo-note">Cette boutique est une démonstration : aucun paiement réel ne sera effectué.</p>
+        <p class="checkout-summary" id="checkout-summary"></p>
+        <form id="checkout-form">
+          <div class="form-row">
+            <label>Prénom<input name="firstName" autocomplete="given-name" required /></label>
+            <label>Nom<input name="lastName" autocomplete="family-name" required /></label>
+          </div>
+          <label>Adresse e-mail<input name="email" type="email" autocomplete="email" required /></label>
+          <label>Adresse de livraison<input name="address" autocomplete="street-address" required /></label>
+          <div class="form-row">
+            <label>Code postal<input name="postalCode" autocomplete="postal-code" required /></label>
+            <label>Ville<input name="city" autocomplete="address-level2" required /></label>
+          </div>
+          <button class="button button-dark checkout-submit" type="submit">Confirmer ma commande <span aria-hidden="true">→</span></button>
+        </form>
+      </div>
+    </section>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
